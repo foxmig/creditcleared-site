@@ -63,7 +63,8 @@ function Get-StripeCheckoutTier {
     }
 
     switch ([long]$Session.amount_total) {
-        29700   { return 'DIY' }
+        19700   { return 'DIY' }   # current DIY price ($197, Dec 2026)
+        29700   { return 'DIY' }   # previous DIY price, kept so any late/old $297 checkouts still route correctly
         199700  { return 'DWY' }
         default { return $null }
     }
@@ -71,7 +72,7 @@ function Get-StripeCheckoutTier {
 
 function Get-StripeTierLabel {
     param([Parameter(Mandatory)][string]$Tier)
-    if ($Tier -eq 'DWY') { 'Done-With-You Intensive ($1,997)' } else { 'DIY Roadmap ($297)' }
+    if ($Tier -eq 'DWY') { 'Done-With-You Intensive ($1,997)' } else { 'DIY Roadmap ($197)' }
 }
 
 function Send-StripeSaleAlert {
@@ -151,7 +152,7 @@ function Invoke-StripeWebhookRequest {
         Write-Warning "Stripe session $sessionId has unrecognized amount_total $($session.amount_total) -- cannot determine tier."
         Write-JobLog -JobId $sessionId -LogPath $Config.log_path -Message "Unrecognized amount_total $($session.amount_total) for session $sessionId -- alerting operator, not sending welcome email."
         Send-OperatorAlert -Config $Config -Subject 'Stripe sale with unrecognized amount -- check manually' `
-            -Message "Checkout session $sessionId completed with amount_total $($session.amount_total), which doesn't match a known tier (29700 = DIY, 199700 = DWY). Customer: $customerEmail. Check manually."
+            -Message "Checkout session $sessionId completed with amount_total $($session.amount_total), which doesn't match a known tier (19700 or 29700 = DIY, 199700 = DWY). Customer: $customerEmail. Check manually."
         Set-StripeEventProcessed -Config $Config -SessionId $sessionId
         Send-HttpResponse -Context $Context -StatusCode 200 -Body "Received (unrecognized amount, alert sent): $sessionId"
         return
