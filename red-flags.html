@@ -150,6 +150,25 @@ footer {
 .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.35); text-decoration: none; }
 .footer-links a:hover { color: var(--gold); }
 </style>
+<!-- Sender universal script -->
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('2aa20d9f173531')
+</script>
 </head>
 <body>
 
@@ -191,11 +210,7 @@ footer {
       </div>
 
       <div class="sender-form-slot">
-        <!-- SENDER EMBED CODE GOES HERE (replace the placeholder below) -->
-        <div class="form-placeholder" style="border:1px dashed rgba(201,168,76,0.45);border-radius:8px;padding:22px 18px;text-align:center;">
-          <p style="font-weight:600;color:var(--gold-light);margin-bottom:6px;">Sign-ups open this week</p>
-          <p style="font-size:0.88rem;color:rgba(255,255,255,0.6);">The free checklist will be available here in a few days. Please check back soon.</p>
-        </div>
+        <div style="text-align: left" class="sender-form-field" data-sender-form-id="b678d384c23275feI86"></div>
       </div>
 
       <p class="form-note">We'll also send a few short emails on reading and fixing your credit report. Unsubscribe anytime. See our <a href="privacy.html">privacy policy</a>.</p>
